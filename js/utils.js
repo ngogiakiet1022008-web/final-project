@@ -1,0 +1,51 @@
+// utils.js – hằng số và các hàm tiện ích dùng chung
+const CATEGORIES = ["Ăn uống", "Đi lại", "Học tập", "Giải trí", "Mua sắm", "Thu nhập", "Khác"];
+const MAX_AMOUNT = 100000000;     // mỗi giao dịch tối đa 100 triệu
+const MAX_TITLE_LENGTH = 50;
+
+// 150000 → "150.000 đ"
+function formatMoney(amount) {
+    return amount.toLocaleString("vi-VN") + " đ";
+}
+
+// "2026-12-05" → "05/12/2026"
+function formatDate(isoDate) {
+    const parts = isoDate.split("-");
+    return parts[2] + "/" + parts[1] + "/" + parts[0];
+}
+
+// "2026-12-05" → "2026-12" (dùng để lọc theo tháng)
+function getMonthKey(isoDate) {
+    const parts = isoDate.split("-");
+    return parts[0] + "-" + parts[1];
+}
+
+// Trả về true nếu value có trong mảng list
+function isInList(value, list) {
+    for (const item of list) {
+        if (item === value) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// Trả về chuỗi lỗi, hoặc "" nếu dữ liệu hợp lệ
+function validateTransaction(title, amount, category, date) {
+    if (title === "") {
+        return "Vui lòng nhập nội dung giao dịch.";
+    }
+    if (title.length > MAX_TITLE_LENGTH) {
+        return "Nội dung tối đa " + MAX_TITLE_LENGTH + " ký tự.";
+    }
+    if (!Number.isInteger(amount) || amount <= 0 || amount > MAX_AMOUNT) {
+        return "Số tiền phải là số nguyên từ 1 đến " + formatMoney(MAX_AMOUNT) + ".";
+    }
+    if (!isInList(category, CATEGORIES)) {
+        return "Danh mục không hợp lệ.";
+    }
+    if (date === "") {
+        return "Vui lòng chọn ngày.";
+    }
+    return "";
+}
